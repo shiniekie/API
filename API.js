@@ -1,7 +1,7 @@
-// Append- Personal information
+// Personal information to append at the beginning
 const personalInfo = {
-    id: 0, 
-    name: "ShinieKie Dangasi",
+    id: 0,           
+    name: "Shinie Kie Dangasi", 
     username: "shiniekie.dangasi",
     email: "shiniekie.dangasi@nmsc.edu.ph",
     address: {
@@ -13,11 +13,11 @@ const personalInfo = {
     }
 };
 
-// Function to split full name into first and last
+// Function to split full name into first and last name
 function splitName(fullName) {
     const parts = fullName.trim().split(" ");
-    const firstName = parts[0];
-    const lastName = parts.slice(1).join(" ") || "";
+    const lastName = parts[parts.length - 1];                       // last word is last name
+    const firstName = parts.slice(0, parts.length - 1).join(" ");   // all other words are first name
     return { firstName, lastName };
 }
 
@@ -50,7 +50,7 @@ async function loadUsers() {
         // Prepend personal info at the top
         tableBody.innerHTML = createTableRow(personalInfo) + tableBody.innerHTML;
 
-        // Append fetched users
+        // Append API users
         users.forEach(user => {
             tableBody.innerHTML += createTableRow(user);
         });
