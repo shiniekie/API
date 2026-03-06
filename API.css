@@ -1,0 +1,12 @@
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    color: #070808;
+}
+
+.table {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
